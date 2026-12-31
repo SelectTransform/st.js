@@ -443,7 +443,7 @@
               // If the key is a template expression but aren't either #include or #each,
               // it needs to be parsed
               var k = TRANSFORM.fillout(data, key);
-              var v = TRANSFORM.fillout(data, template[key]);
+              var v = TRANSFORM.run(template[key], data);
               if (k !== undefined && v !== undefined) {
                 result[k] = v;
               }
