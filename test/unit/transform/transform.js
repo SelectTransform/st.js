@@ -34,6 +34,23 @@ describe("TRANSFORM.run", function() {
       var actual = st.TRANSFORM.transform(template, data);
       compare(actual, {"this is key": "this is value"});
     })
+    it("works when a templated key has nested object or array values", function(){
+      var data = {
+        "value_a": "foo",
+        "value_b": "bar",
+        "items": ["x", "y"]
+      };
+      var template = {
+        "{{ value_a }}": {
+          "key": "{{ value_b }}",
+          "list": {
+            "{{#each items}}": "{{this}}"
+          }
+        }
+      };
+      var actual = st.TRANSFORM.transform(template, data);
+      compare(actual, {"foo": {"key": "bar", "list": ["x", "y"]}});
+    });
     it('should correctly parse regular expression', function(){
       var template = "{{price.amount.toFixed(2).replace(/(\\d)(?=(\\d{3})+\\.)/g, '$1,')}}";
       var data = {"price": {"amount": 1000000}};
